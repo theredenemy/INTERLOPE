@@ -32,6 +32,8 @@
 #include "vgui_baseui_interface.h"
 #include "con_nprint.h"
 #include "networkstringtableclient.h"
+#include <string>
+#include <iostream>
 
 #ifdef SWDS
 #include "server.h"
@@ -2410,12 +2412,56 @@ void INTERLOPE_cmd( const CCommand &args )
 ConCommand INTERLOPE("INTERLOPE", INTERLOPE_cmd, "INTERLOPE", FCVAR_HIDDEN);
 void GET_cmd( const CCommand &args )
 {
+	bool ping = false;
+	bool got_data = false;
+	for (int i = 0; i < args.ArgC(); i++)
+	{
+		ConMsg("%d:%s\n", i, args.Arg(i));
+	}
 	if (!g_interlope)
 	{
-		ConMsg("UNKNOWN COMMAND : get");
+		ConMsg("UNKNOWN COMMAND : get\n");
 		return;
 	}
-	ConMsg("PULL DEMO");
+	if ( strcmp(args.Arg(1), "s.interlope.pull") != 0 || strcmp(args.Arg(2), ":") != 0 || strcmp(args.Arg(3), "27015") != 0 )
+	{
+		return;
+	}
+	ConMsg("getting socket for s.interlope.pull...\n");
+	// PING SOCKET SERVER HERE
+	ping = true;
+	if (ping)
+	{
+		ConMsg("extracting data from terminal\n");
+		// GET DATA
+		ConMsg("submitting envelope\n");
+		// wait
+		got_data = true;
+		if (got_data)
+		{
+			ConMsg("recieved\n");
+			ConMsg("message from server administrator: INSERT MESSAGE\n");
+
+		}
+	}
 
 }
 ConCommand GET("get", GET_cmd, "get a demo", FCVAR_HIDDEN);
+
+void Send_cmd( const CCommand &args ) {
+	if ( cmd_source != src_command ) return;
+	if (!g_interlope)
+	{
+		ConMsg("UNKNOWN COMMAND : send\n");
+		return;
+	}
+	if ( args.ArgC() < 2 )
+	{
+		ConMsg("usage: send demo.dem");
+		return;
+	}
+
+	char name[MAX_OSPATH];
+	Q_snprintf (name, sizeof(name), "%s", args[1]);
+	Q_DefaultExtension( name, ".dem", sizeof( name ) );
+ConCommand Send("send", Send_cmd, "send a demo" FCVAR_HIDDEN);
