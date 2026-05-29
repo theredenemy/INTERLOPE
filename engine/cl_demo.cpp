@@ -2401,9 +2401,10 @@ int CDemoPlayer::GetProtocolVersion()
 
 	return m_DemoFile.GetProtocolVersion();
 }
-void INTERLOPE_cmd(void)
+void INTERLOPE_cmd( const CCommand &args )
 {
 	bool g_interlope = true;
 	ConMsg("INTERLOPER AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n");
+	ConMsg("ACTIVE %s\n", args[1]);
 }
 ConCommand INTERLOPE("INTERLOPE", INTERLOPE_cmd, "INTERLOPE", FCVAR_HIDDEN);
