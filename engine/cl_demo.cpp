@@ -2483,7 +2483,7 @@ void Send_cmd( const CCommand &args )
 	Q_snprintf (name, sizeof(name), "%s", args[1]);
 	Q_DefaultExtension( name, ".dem", sizeof( name ) );
 	wchar_t fixed_name[ MAX_OSPATH ];
-	MultiByteToWideChar(CP_ACP, 0, ("hl2/" + std::string(name)).c_str(), -1, fixed_name, MAX_OSPATH);
+	
 	FileHandle_t hFile = g_pFullFileSystem->Open(name, "rb", "GAME");
 
 	if (!hFile)
