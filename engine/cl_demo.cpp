@@ -34,9 +34,23 @@
 #include "networkstringtableclient.h"
 #include <string>
 #include <iostream>
-
+#include <cstdint>
+#include <fstream>
 #ifdef SWDS
 #include "server.h"
+#endif
+#ifdef _WIN32
+  #ifndef _WIN32_WINNT
+    #define _WIN32_WINNT 0x0501 
+  #endif
+  #include <winsock2.h>
+  #include <Ws2tcpip.h>
+#else
+  
+  #include <sys/socket.h>
+  #include <arpa/inet.h>
+  #include <netdb.h>  
+  #include <unistd.h> 
 #endif
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -77,6 +91,8 @@ static ConVar demo_fastforwardramptime( "demo_fastforwardramptime", "5", 0, "How
 
 float scr_demo_override_fov = 0.0f;
 bool g_interlope = false;
+
+
 
 //-----------------------------------------------------------------------------
 // Purpose: Implements IDemo and handles demo file i/o
@@ -2444,11 +2460,13 @@ void GET_cmd( const CCommand &args )
 
 		}
 	}
-
+	
 }
 ConCommand GET("get", GET_cmd, "get a demo", FCVAR_HIDDEN);
 
-void Send_cmd( const CCommand &args ) {
+void Send_cmd( const CCommand &args ) 
+{
+
 	if ( cmd_source != src_command ) return;
 	if (!g_interlope)
 	{
@@ -2457,11 +2475,23 @@ void Send_cmd( const CCommand &args ) {
 	}
 	if ( args.ArgC() < 2 )
 	{
-		ConMsg("usage: send demo.dem");
+		ConMsg("usage: send demo.dem\n");
 		return;
 	}
 
 	char name[MAX_OSPATH];
 	Q_snprintf (name, sizeof(name), "%s", args[1]);
 	Q_DefaultExtension( name, ".dem", sizeof( name ) );
-ConCommand Send("send", Send_cmd, "send a demo" FCVAR_HIDDEN);
+	wchar_t fixed_name[ MAX_OSPATH ];
+	MultiByteToWideChar(CP_ACP, 0, ("hl2/" + std::string(name)).c_str(), -1, fixed_name, MAX_OSPATH);
+	FileHandle_t hFile = g_pFullFileSystem->Open(name, "rb", "GAME");
+
+	if (!hFile)
+	{
+		ConMsg("NOPE");
+		return;
+	}
+	
+	g_pFullFileSystem->Close(hFile);
+}
+ConCommand Send("send", Send_cmd, "send a demo", FCVAR_HIDDEN);
