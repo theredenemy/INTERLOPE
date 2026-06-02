@@ -2456,7 +2456,7 @@ int CDemoPlayer::GetProtocolVersion()
 void INTERLOPE_cmd( const CCommand &args )
 {
 	g_interlope = true;
-	ConMsg("UNKNOWN COMMAND : INTERLOPE\n");
+	ConMsg("UNKNOWN COMMAND: INTERLOPE\n");
 	ConMsg("ACTIVE %s\n", args[1]);
 }
 ConCommand INTERLOPE("INTERLOPE", INTERLOPE_cmd, "INTERLOPE", FCVAR_HIDDEN);
@@ -2478,6 +2478,7 @@ void GET_cmd( const CCommand &args )
 		return;
 	}
 	ConMsg("getting socket for s.interlope.pull...\n");
+	sockInit();
 	// PING SOCKET SERVER HERE
 	ping = true;
 	if (ping)
@@ -2494,6 +2495,7 @@ void GET_cmd( const CCommand &args )
 
 		}
 	}
+	sockQuit();
 	
 }
 ConCommand GET("get", GET_cmd, "get a demo", FCVAR_HIDDEN);
@@ -2504,7 +2506,7 @@ void Send_cmd( const CCommand &args )
 	if ( cmd_source != src_command ) return;
 	if (!g_interlope)
 	{
-		ConMsg("UNKNOWN COMMAND : send\n");
+		ConMsg("UNKNOWN COMMAND: send\n");
 		return;
 	}
 	if ( args.ArgC() < 2 )
