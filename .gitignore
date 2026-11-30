@@ -24,7 +24,8 @@ Release_*/
 *.bin
 *.vcxproj*
 *.sln
-*.dll*
+# install will fail if no dlls
+#*.dll*
 *.exp
 *.ilk
 ValveETWProviderEvents.h
