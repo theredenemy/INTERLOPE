@@ -167,7 +167,7 @@ bool g_interlope = false;
 //  looking into the future for the position, not buffering the past data ).
 //-----------------------------------------------------------------------------
 
-static bool IsControlCommand( unsigned char cFmd )
+static bool IsControlCommand( unsigned char cmd )
 {
 	return ( (cmd == dem_signon) || (cmd == dem_stop) ||
 		     (cmd == dem_synctick) || (cmd == dem_datatables ) ||
@@ -2462,9 +2462,9 @@ void INTERLOPE_cmd( const CCommand &args )
 ConCommand INTERLOPE("INTERLOPE", INTERLOPE_cmd, "INTERLOPE", FCVAR_HIDDEN);
 void GET_cmd( const CCommand &args )
 {
-	char szGameDir[MAX_OSPATH];
-	Q_strncpy(szGameDir, com_gamedir, sizeof( szGameDir ) );
-	Q_FileBase ( szGameDir, dh->gamedirectory, sizeof( dh->gamedirectory ) );
+	//char szGameDir[MAX_OSPATH];
+	//Q_strncpy(szGameDir, com_gamedir, sizeof( szGameDir ) );
+	//Q_FileBase ( szGameDir, dh->gamedirectory, sizeof( dh->gamedirectory ) );
 	bool ping = false;
 	bool got_data = false;
 	for (int i = 0; i < args.ArgC(); i++)
@@ -2495,7 +2495,7 @@ void GET_cmd( const CCommand &args )
 		{
 			ConMsg("recieved\n");
 			ConMsg("message from server administrator: INSERT MESSAGE\n");
-			ConMsg("%s", szGameDir);
+			ConMsg("%s\n", com_gamedir);
 
 		}
 	}
