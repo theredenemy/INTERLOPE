@@ -2464,7 +2464,9 @@ void GET_cmd( const CCommand &args )
 {
 	//char szGameDir[MAX_OSPATH];
 	//Q_strncpy(szGameDir, com_gamedir, sizeof( szGameDir ) );
-	//Q_FileBase ( szGameDir, dh->gamedirectory, sizeof( dh->gamedirectory ) );
+	//Q_FileBase( szGameDir, dh->gamedirectory, sizeof( dh->gamedirectory ) );
+	char gamename[MAX_OSPATH];
+	V_FileBase(com_gamedir, gamename, sizeof(gamename));
 	bool ping = false;
 	bool got_data = false;
 	for (int i = 0; i < args.ArgC(); i++)
@@ -2495,7 +2497,7 @@ void GET_cmd( const CCommand &args )
 		{
 			ConMsg("recieved\n");
 			ConMsg("message from server administrator: INSERT MESSAGE\n");
-			ConMsg("%s\n", com_gamedir);
+			ConMsg("%s\n", gamename);
 
 		}
 	}
