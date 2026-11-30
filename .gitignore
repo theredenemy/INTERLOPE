@@ -19,7 +19,8 @@ Release_*/
 *.log
 *.idb
 *.pdb
-*.rc
+# WTF
+#*.rc
 *.bin
 *.vcxproj*
 *.sln
