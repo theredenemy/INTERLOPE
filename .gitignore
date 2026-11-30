@@ -18,7 +18,7 @@ Release_*/
 *.pch
 *.log
 *.idb
-*.pdb
+#*.pdb
 # WTF
 #*.rc
 *.bin
@@ -38,5 +38,5 @@ build*/
 waf3*/
 .vscode/
 .depproj/
-/hl2
+/out
 source-engine.sln
