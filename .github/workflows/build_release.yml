@@ -51,7 +51,7 @@ jobs:
       run: |
         sudo dpkg --add-architecture i386
         sudo apt update
-        sudo apt-get install -f -y build-essential gcc-multilib g++-multilib pkg-config ccache libsdl2-dev:i386 libfreetype6-dev:i386 libfontconfig1-dev:i386 libopenal-dev:i386 libjpeg-dev:i386 libpng-dev:i386 libcurl4-gnutls-dev:i386 libbz2-dev:i386 libedit-dev:i386 libbz2-dev:i386
+        sudo apt-get install -f -y build-essential gcc-multilib g++-multilib pkg-config ccache libsdl2-dev:i386 libfreetype6-dev:i386 libfontconfig1-dev:i386 libopenal-dev:i386 libjpeg-dev:i386 libpng-dev:i386 libcurl4-gnutls-dev:i386 libbz2-dev:i386 libedit-dev:i386 libbz2-dev:i386 libbz2-dev
     
     - name: Setup Opus
       if: matrix.linux
