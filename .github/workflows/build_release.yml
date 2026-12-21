@@ -46,33 +46,12 @@ jobs:
         arch: x64
         toolset: '14.16'
     
-    # - name: Install Linux Build Dependencies
-    #   if: matrix.linux
-    #   run: |
-    #     sudo apt update
-    #     sudo apt-get install -f -y build-essential gcc-multilib g++-multilib pkg-config ccache libsdl2-dev libfreetype6-dev libfontconfig1-dev libopenal-dev libjpeg-dev libpng-dev libcurl4-gnutls-dev libbz2-dev libedit-dev libbz2-dev
-    
-    # - name: Setup Opus
-    #   if: matrix.linux
-    #   run: |
-    #     git clone --recursive --depth 1 https://github.com/xiph/opus
-    #     cd opus
-    #     sudo apt update; sudo apt install automake autoconf libtool
-    #     ./autogen.sh && ./configure --enable-custom-modes && make -j$(nproc) && sudo make install
     - name: Run Build Script (Windows)
       if: matrix.windows
       run: |
         git submodule update --init --recursive
         python build_all.py --archive
-    
-    # - name: Run Build Script (Linux)
-    #   if: matrix.linux
-    #   env:
-    #     PKG_CONFIG_PATH: /usr/local/lib/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/share/pkgconfig
-    #   run: |
-    #     git submodule update --init --recursive
-    #     python3 build_all.py --archive
-        
+  
     - name: Upload artifacts
       uses: actions/upload-artifact@v7
       with:
@@ -102,4 +81,3 @@ jobs:
       with:
         files: |
           releases/INTERLOPE_WIN32.zip
-          releases/INTERLOPE_LINUX.tar.gz
