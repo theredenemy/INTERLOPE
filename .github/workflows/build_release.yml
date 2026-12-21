@@ -69,15 +69,13 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Download build artifacts
+    - name: Download all build artifacts
       uses: actions/download-artifact@v4
       with:
-        pattern: INTERLOPE_*
         path: releases
-        merge-multiple: true
-
+      
     - name: Upload release assets
       uses: softprops/action-gh-release@v2
       with:
         files: |
-          releases/INTERLOPE_WIN32.zip
+          releases/**/INTERLOPE_WIN32.zip
