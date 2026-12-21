@@ -49,9 +49,8 @@ jobs:
     - name: Install Linux Build Dependencies
       if: matrix.linux
       run: |
-        sudo dpkg --add-architecture i386
         sudo apt update
-        sudo apt-get install -f -y build-essential gcc-multilib g++-multilib pkg-config ccache libsdl2-dev:i386 libfreetype6-dev:i386 libfontconfig1-dev:i386 libopenal-dev:i386 libjpeg-dev:i386 libpng-dev:i386 libcurl4-gnutls-dev:i386 libbz2-dev:i386 libedit-dev:i386 libbz2-dev:i386 libbz2-dev
+        sudo apt-get install -f -y build-essential gcc-multilib g++-multilib pkg-config ccache libsdl2-dev libfreetype6-dev libfontconfig1-dev libopenal-dev libjpeg-dev libpng-dev libcurl4-gnutls-dev libbz2-dev libedit-dev libbz2-dev
     
     - name: Setup Opus
       if: matrix.linux
@@ -59,7 +58,6 @@ jobs:
         git clone --recursive --depth 1 https://github.com/xiph/opus
         cd opus
         sudo apt update; sudo apt install automake autoconf libtool
-        export CFLAGS="-m32" CPPFLAGS="-m32"
         ./autogen.sh && ./configure --enable-custom-modes && make -j$(nproc) && sudo make install
     - name: Run Build Script
       run: |
