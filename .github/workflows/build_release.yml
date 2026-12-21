@@ -59,10 +59,19 @@ jobs:
         cd opus
         sudo apt update; sudo apt install automake autoconf libtool
         ./autogen.sh && ./configure --enable-custom-modes && make -j$(nproc) && sudo make install
-    - name: Run Build Script
+    - name: Run Build Script (Windows)
+      if: matrix.windows
       run: |
         git submodule update --init --recursive
         python build_all.py --archive
+    
+    - name: Run Build Script (Linux)
+      if: matrix.linux
+      env:
+        PKG_CONFIG_PATH: /usr/local/lib/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/share/pkgconfig
+      run: |
+        git submodule update --init --recursive
+        python3 build_all.py --archive
     
     - name: Upload artifacts
       uses: actions/upload-artifact@v7
