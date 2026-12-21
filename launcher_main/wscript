@@ -12,9 +12,12 @@ def options(opt):
 	return
 
 def configure(conf):
+	game = conf.options.GAMES or 'hl2'
+	conf.env.GAMES = game
 	return
 
 def build(bld):
+	PROJECT_NAME_G = f"{bld.env.GAMES}_launcher"
 	if bld.env.DEST_OS == 'android':
 		return
 
@@ -32,8 +35,8 @@ def build(bld):
 	install_path = bld.env.BINDIR
 	bld(
 		source   = source,
-		target   = PROJECT_NAME,
-		name     = PROJECT_NAME,
+		target   = PROJECT_NAME_G,
+		name     = PROJECT_NAME_G,
 		features = 'c cxx cxxprogram',
 		includes = includes,
 		defines  = defines,

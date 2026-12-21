@@ -28,6 +28,8 @@ Release_*/
 #*.dll*
 *.exp
 *.ilk
+*.tar.gz
+*.zip
 ValveETWProviderEvents.h
 game/client/*/client.lib
 game/server/*/server.lib
@@ -39,4 +41,6 @@ waf3*/
 .vscode/
 .depproj/
 /out
+/out_build
+/INTERLOPE_*
 source-engine.sln

@@ -90,8 +90,9 @@ int MessageBox( HWND hWnd, const char *message, const char *header, unsigned uTy
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
-
-#define DEFAULT_HL2_GAMEDIR	"hl2"
+#ifndef DEFAULT_HL2_GAMEDIR
+	#define DEFAULT_HL2_GAMEDIR	"hl2"
+#endif
 
 #if defined( USE_SDL )
 extern void* CreateSDLMgr();
