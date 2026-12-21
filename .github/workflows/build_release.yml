@@ -1,0 +1,93 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        include:
+          - os: windows-latest
+            archive: INTERLOPE_WIN32.zip
+            windows: true
+            linux: false
+          - os: ubuntu-latest
+            archive: INTERLOPE_LINUX.tar.gz
+            windows: false
+            linux: true
+    steps:
+    - uses: actions/checkout@v7
+
+    
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.14'
+    - name: Setup MSVC 15.9
+      if: matrix.windows
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: x64
+        toolset: '14.16'
+    
+    - name: Install Linux Build Dependencies
+      if: matrix.linux
+      run: |
+        dpkg --add-architecture i386
+        sudo apt update
+        sudo apt-get install -f -y build-essential gcc-multilib g++-multilib pkg-config ccache libsdl2-dev:i386 libfreetype6-dev:i386 libfontconfig1-dev:i386 libopenal-dev:i386 libjpeg-dev:i386 libpng-dev:i386 libcurl4-gnutls-dev:i386 libbz2-dev:i386 libedit-dev:i386
+    
+    - name: Setup Opus
+      if: matrix.linux
+      run: |
+        git clone --recursive --depth 1 https://github.com/xiph/opus
+        cd opus
+        sudo apt update; sudo apt install automake autoconf libtool
+        export CFLAGS="-m32" CPPFLAGS="-m32"
+        ./autogen.sh && ./configure --enable-custom-modes && make -j$(nproc) && sudo make install
+    - name: Run Build Script
+      run: |
+        git submodule update --init --recursive
+        python build_all.py --archive
+    
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: INTERLOPE
+        path: |
+          ${{ matrix.archive }}
+          out_build/
+
+  release:
+    name: Publish release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Download build artifacts
+      uses: actions/download-artifact@v4
+      with:
+        pattern: INTERLOPE-*
+        path: releases
+        merge-multiple: true
+
+    - name: Upload release assets
+      uses: softprops/action-gh-release@v2
+      with:
+        files: |
+          releases/INTERLOPE_WIN32.zip
+          releases/INTERLOPE_LINUX.tar.gz
