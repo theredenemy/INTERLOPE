@@ -18,7 +18,7 @@ jobs:
       matrix:
         os: [windows-2022, ubuntu-latest]
         include:
-          - os: windows-latest
+          - os: windows-2022
             archive: INTERLOPE_WIN32.zip
             windows: true
             linux: false
