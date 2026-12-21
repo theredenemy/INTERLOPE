@@ -72,7 +72,7 @@ jobs:
     - name: Download build artifacts
       uses: actions/download-artifact@v4
       with:
-        pattern: INTERLOPE-*
+        pattern: INTERLOPE_*
         path: releases
         merge-multiple: true
 
