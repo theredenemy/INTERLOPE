@@ -8,6 +8,7 @@ import pathlib
 games = ['hl2', 'portal']
 platform = sys.platform
 maindir = os.getcwd()
+MSVC_VERSION = "msvc 15.9"
 out_dir = os.path.join(maindir, "out_build")
 
 if "--archive" in sys.argv:
@@ -19,7 +20,7 @@ os.makedirs(out_dir)
 for game in games:
     # config build
     print("configure : ", game)
-    cmd_p = [sys.executable, "waf", "configure", "-T", "release", f"--prefix={os.path.join(out_dir, game)}", f'--build-games={game}', "--enable-opus"]
+    cmd_p = [sys.executable, "waf", "configure", "-T", "release", f"--msvc_version=\"{MSVC_VERSION}\"", f"--prefix={os.path.join(out_dir, game)}", f'--build-games={game}', "--enable-opus"]
     print(" ".join(cmd_p))
     cmd = subprocess.Popen(cmd_p, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     while True:
