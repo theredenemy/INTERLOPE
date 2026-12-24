@@ -16,9 +16,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022]
+        os: [windows-2017]
         include:
-          - os: windows-2022
+          - os: windows-2017
             archive: INTERLOPE_WIN32.zip
             windows: true
             linux: false
