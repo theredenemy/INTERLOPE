@@ -44,13 +44,13 @@ jobs:
         cd scripts
         dir
         install_vs_buildtool_2017.cmd
-
     - name: Setup MSVC 15.9
       if: matrix.windows
       uses: ilammy/msvc-dev-cmd@v1
       with:
         arch: x64
         toolset: '14.16'
+        vsversion: '2017'
     
     - name: Run Build Script (Windows)
       if: matrix.windows
