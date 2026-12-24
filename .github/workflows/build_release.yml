@@ -38,7 +38,7 @@ jobs:
     #   if: matrix.windows
     #   uses: Cyberboss/install-winget@v1
     
-    - name: Install VS 2017 Build Tools
+    - name: Install VS 2017 Build Tools Toolset
       if: matrix.windows
       run: |
         & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\setup.exe" modify `
