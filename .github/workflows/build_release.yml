@@ -41,7 +41,7 @@ jobs:
     - name: Install VS 2017 Build Tools
       if: matrix.windows
       run: |
-        winget install -e --id Microsoft.VisualStudio.2017.BuildTools --override --source winget "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+        winget install -e --id Microsoft.VisualStudio.2017.BuildTools --source winget --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
     - name: Setup MSVC 15.9
       if: matrix.windows
       uses: ilammy/msvc-dev-cmd@v1
