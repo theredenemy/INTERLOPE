@@ -41,11 +41,9 @@ jobs:
     - name: Install VS 2017 Build Tools Toolset
       if: matrix.windows
       run: |
-        & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\setup.exe" modify `
-            --installPath "C:\Program Files\Microsoft Visual Studio\2022\Enterprise" `
-            --config "${{ github.workspace }}\scripts\buildtools.vsconfig" `
-            --quiet --norestart
-      shell: pwsh
+        cd scripts
+        dir
+        install_vs_buildtool_2017.cmd
 
     - name: Setup MSVC 15.9
       if: matrix.windows
