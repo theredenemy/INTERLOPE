@@ -1,1 +1,1 @@
-scripts\vs_BuildTools_2017.exe --config "scripts\buildtools.vsconfig" --quiet --wait --norestart
+scripts\vs_BuildTools_2017.exe --config "scripts\buildtools.vsconfig" --quiet --norestart --wait

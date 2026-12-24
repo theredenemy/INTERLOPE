@@ -44,7 +44,7 @@ jobs:
         & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\setup.exe" modify `
             --installPath "C:\Program Files\Microsoft Visual Studio\2022\Enterprise" `
             --config "${{ github.workspace }}\scripts\buildtools.vsconfig" `
-            --quiet --wait --norestart
+            --quiet --norestart
       shell: pwsh
 
     - name: Setup MSVC 15.9
