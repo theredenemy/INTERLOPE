@@ -1,0 +1,1 @@
+scripts\vs_BuildTools_2017.exe --config "scripts\buildtools.vsconfig" --passive --wait

@@ -41,13 +41,13 @@ jobs:
     - name: Install VS 2017 Build Tools
       if: matrix.windows
       run: |
-        winget install -e --id Microsoft.VisualStudio.2017.BuildTools --source winget --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+        scripts\install_vs_buildtool_2017.cmd
     - name: Setup MSVC 15.9
       if: matrix.windows
       uses: ilammy/msvc-dev-cmd@v1
       with:
         arch: x64
-        toolset: '14.29'
+        toolset: '14.16'
     
     - name: Run Build Script (Windows)
       if: matrix.windows
