@@ -34,9 +34,9 @@ jobs:
       uses: actions/setup-python@v7
       with:
         python-version: '3.14'
-    - name: Install winget
-      if: matrix.windows
-      uses: Cyberboss/install-winget@v1
+    # - name: Install winget
+    #   if: matrix.windows
+    #   uses: Cyberboss/install-winget@v1
     
     - name: Install VS 2017 Build Tools
       if: matrix.windows
