@@ -73,6 +73,7 @@ jobs:
         name: Build LOGS ${{ matrix.os }}
         path: |
           build/config.log
+          bulid_all.log
 
   release:
     name: Publish release
