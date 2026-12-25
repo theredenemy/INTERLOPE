@@ -98,3 +98,4 @@ jobs:
       with:
         files: |
           releases/**/INTERLOPE_WIN32.zip
+          releases/**/INTERLOPE_WIN32_X64.zip
