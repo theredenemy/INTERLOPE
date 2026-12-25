@@ -57,7 +57,7 @@ jobs:
       if: matrix.windows
       run: |
         git submodule update --init --recursive
-        python build_all.py --archive
+        python build_all.py --archive --32bits
   
     - name: Upload artifacts
       uses: actions/upload-artifact@v7
