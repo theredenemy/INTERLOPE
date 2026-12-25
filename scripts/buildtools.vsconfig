@@ -12,6 +12,7 @@
     "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
     "Microsoft.VisualStudio.Component.Windows10SDK",
     "Microsoft.VisualStudio.Component.Windows10SDK.19041",
+    "Microsoft.VisualStudio.Component.Windows81SDK",
     "Microsoft.VisualStudio.Component.WinXP",
     "Microsoft.VisualStudio.Workload.MSBuildTools",
     "Microsoft.VisualStudio.Workload.VCTools"

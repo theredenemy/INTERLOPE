@@ -38,18 +38,18 @@ jobs:
     #   if: matrix.windows
     #   uses: Cyberboss/install-winget@v1
     
-    - name: Install VS 2017 Build Tools Toolset
+    - name: Install VS 2017 Build Tools
       if: matrix.windows
       run: |
         cd scripts
         dir
-        install_vs_buildtool_2017.cmd
+        install_vs_buildtools_2017.cmd
       shell: cmd
     - name: Setup MSVC 15.9
       if: matrix.windows
       uses: ilammy/msvc-dev-cmd@v1
       with:
-        arch: x64
+        arch: x86
         toolset: '14.16'
         vsversion: '2017'
     
