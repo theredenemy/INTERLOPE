@@ -17,10 +17,16 @@ if "--archive" in sys.argv:
 if os.path.isdir(out_dir):
     shutil.rmtree(out_dir)
 os.makedirs(out_dir)
+if platform is "linux":
+    print("Setup Opus")
+    # TODO: PUT CODE HERE
 for game in games:
     # config build
     print("configure : ", game)
-    cmd_p = [sys.executable, "waf", "configure", "-T", "release", f"--msvc_version=\"{MSVC_VERSION}\"", f"--prefix={os.path.join(out_dir, game)}", f'--build-games={game}', "--enable-opus"]
+    cmd_p = [sys.executable, "waf", "configure", "-T", "release", f"--msvc_version={MSVC_VERSION}", f"--prefix={os.path.join(out_dir, game)}", f'--build-games={game}', "--enable-opus"]
+    if "--32bits" in sys.argv:
+        cmd_p.append("--32bits")
+    
     print(" ".join(cmd_p))
     cmd = subprocess.Popen(cmd_p, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     while True:
