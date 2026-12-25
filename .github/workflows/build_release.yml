@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022]
+        os: [windows-2022, windows-2022]
         include:
           - os: windows-2022
             archive: INTERLOPE_WIN32.zip
