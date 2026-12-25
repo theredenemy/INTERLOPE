@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Build ${{ matrix.os }}
+    name: Build ${{ matrix.os }} ${{ matrix.arch }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -20,6 +20,12 @@ jobs:
         include:
           - os: windows-2022
             archive: INTERLOPE_WIN32.zip
+            arch: x86
+            windows: true
+            linux: false
+          - os: windows-2022
+            archive: INTERLOPE_WIN32_X64.zip
+            arch: x64
             windows: true
             linux: false
           # - os: ubuntu-latest
@@ -34,9 +40,7 @@ jobs:
       uses: actions/setup-python@v7
       with:
         python-version: '3.14'
-    # - name: Install winget
-    #   if: matrix.windows
-    #   uses: Cyberboss/install-winget@v1
+
     
     - name: Install VS 2017 Build Tools
       if: matrix.windows
@@ -49,7 +53,7 @@ jobs:
       if: matrix.windows
       uses: ilammy/msvc-dev-cmd@v1
       with:
-        arch: x86
+        arch: ${{ matrix.arch }}
         toolset: '14.16'
         vsversion: '2017'
     
@@ -57,12 +61,12 @@ jobs:
       if: matrix.windows
       run: |
         git submodule update --init --recursive
-        python build_all.py --archive --32bits
+        python build_all.py --archive ${{ matrix.arch == 'x86' && '--32bits' || '' }}
   
     - name: Upload artifacts
       uses: actions/upload-artifact@v7
       with:
-        name: INTERLOPE ${{ matrix.os }}
+        name: INTERLOPE ${{ matrix.os }} ${{ matrix.arch }}
         path: |
           ${{ matrix.archive }}
           out_build/
