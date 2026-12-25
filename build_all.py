@@ -1,11 +1,7 @@
 import os
-import os
 import sys
 import shutil
-import time
 import subprocess
-import pathlib
-from _io import TextIOWrapper
 games = ['hl2', 'portal']
 platform = sys.platform
 maindir = os.getcwd()

@@ -75,7 +75,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v7
       with:
-        name: Build LOGS ${{ matrix.os }}
+        name: Build LOGS ${{ matrix.os }} ${{ matrix.arch }}
         path: |
           build/config.log
           bulid_all.log
