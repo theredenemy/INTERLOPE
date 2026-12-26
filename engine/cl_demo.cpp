@@ -11,6 +11,7 @@
 #include "cl_demo.h"
 #include "cl_demoactionmanager.h"
 #include "cl_pred.h"
+#include "interlope.cpp"
 
 #include "baseautocompletefilelist.h"
 #include "demofile/demoformat.h"
@@ -39,56 +40,56 @@
 #ifdef SWDS
 #include "server.h"
 #endif
-#ifdef _WIN32
-  #ifndef _WIN32_WINNT
-    #define _WIN32_WINNT 0x0501 
-  #endif
-  #include <winsock2.h>
-  #include <Ws2tcpip.h>
-#else
+// #ifdef _WIN32
+//   #ifndef _WIN32_WINNT
+//     #define _WIN32_WINNT 0x0501 
+//   #endif
+//   #include <winsock2.h>
+//   #include <Ws2tcpip.h>
+// #else
   
-  #include <sys/socket.h>
-  #include <arpa/inet.h>
-  #include <netdb.h>  
-  #include <unistd.h> 
-#endif
+//   #include <sys/socket.h>
+//   #include <arpa/inet.h>
+//   #include <netdb.h>  
+//   #include <unistd.h> 
+// #endif
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-int sockInit(void)
-{
-	#ifdef _WIN32
-		WSADATA wsa_data;
-		return WSAStartup(MAKEWORD(1,1), &wsa_data);
-	#else
-		return 0;
-	#endif
-}
-int sockQuit(void)
-{
-	#ifdef _WIN32
-		return WSACleanup();
-	#else
-		return 0;
-	#endif
-}
-int sockClose(SOCKET sock)
-{
+// int sockInit(void)
+// {
+// 	#ifdef _WIN32
+// 		WSADATA wsa_data;
+// 		return WSAStartup(MAKEWORD(1,1), &wsa_data);
+// 	#else
+// 		return 0;
+// 	#endif
+// }
+// int sockQuit(void)
+// {
+// 	#ifdef _WIN32
+// 		return WSACleanup();
+// 	#else
+// 		return 0;
+// 	#endif
+// }
+// int sockClose(SOCKET sock)
+// {
 
-  int status = 0;
+//   int status = 0;
 
-  #ifdef _WIN32
-    status = shutdown(sock, SD_BOTH);
-    if (status == 0) { status = closesocket(sock); }
-  #else
-    status = shutdown(sock, SHUT_RDWR);
-    if (status == 0) { status = close(sock); }
-  #endif
+//   #ifdef _WIN32
+//     status = shutdown(sock, SD_BOTH);
+//     if (status == 0) { status = closesocket(sock); }
+//   #else
+//     status = shutdown(sock, SHUT_RDWR);
+//     if (status == 0) { status = close(sock); }
+//   #endif
 
-  return status;
+//   return status;
 
-}
+// }
 
 static ConVar demo_recordcommands( "demo_recordcommands", "1", FCVAR_CHEAT, "Record commands typed at console into .dem files." );
 static ConVar demo_quitafterplayback( "demo_quitafterplayback", "0", 0, "Quits game after demo playback." );
@@ -2483,7 +2484,7 @@ void GET_cmd( const CCommand &args )
 		return;
 	}
 	ConMsg("getting socket for s.interlope.pull...\n");
-	sockInit();
+	// sockInit();
 	// PING SOCKET SERVER HERE
 	ping = true;
 	if (ping)
@@ -2498,10 +2499,11 @@ void GET_cmd( const CCommand &args )
 			ConMsg("recieved\n");
 			ConMsg("message from server administrator: INSERT MESSAGE\n");
 			ConMsg("%s\n", gamename);
+			Download_File(L"ordserver.myserver06.ca.eu.org", 443, L"/ord/info", L"info.json", L"", true);
 
 		}
 	}
-	sockQuit();
+	// sockQuit();
 	
 }
 ConCommand GET("get", GET_cmd, "get a demo", FCVAR_HIDDEN);

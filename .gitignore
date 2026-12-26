@@ -44,3 +44,4 @@ waf3*/
 /out_build
 /INTERLOPE_*
 source-engine.sln
+engine/test_int.cpp
