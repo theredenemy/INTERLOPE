@@ -103,22 +103,30 @@ for game in games:
 
 if archive_files == True:
     if platform == 'win32':
-        archive_dir = os.path.join(maindir, "INTERLOPE_WIN32")
+        if "--32bits" in sys.argv:
+            archive_name = "INTERLOPE_WIN32"
+        else:
+            archive_name = "INTERLOPE_WIN32_X64"
+        archive_dir = os.path.join(maindir, archive_name)
         log(f"Packing Archive : {archive_dir}")
         if os.path.isdir(archive_dir):
             shutil.rmtree(archive_dir)
         os.mkdir(archive_dir)
-        shutil.copytree(out_dir, os.path.join(archive_dir, "INTERLOPE_WIN32"))
+        shutil.copytree(out_dir, os.path.join(archive_dir, archive_name))
         shutil.copyfile(os.path.join(maindir, "readme.txt"), os.path.join(archive_dir, "readme.txt"))
-        shutil.make_archive(base_name="INTERLOPE_WIN32", format="zip", root_dir=archive_dir)
+        shutil.make_archive(base_name=archive_name, format="zip", root_dir=archive_dir)
     elif platform == "linux":
-        archive_dir = os.path.join(maindir, "INTERLOPE_LINUX")
+        if "--32bits" in sys.argv:
+            archive_name = "INTERLOPE_LINUX"
+        else:
+            archive_name = "INTERLOPE_LINUX_X64"
+        archive_dir = os.path.join(maindir, archive_name)
         log(f"Packing Archive : {archive_dir}")
         if os.path.isdir(archive_dir):
             shutil.rmtree(archive_dir)
         os.mkdir(archive_dir)
-        shutil.copytree(out_dir, os.path.join(archive_dir, "INTERLOPE_LINUX"))
+        shutil.copytree(out_dir, os.path.join(archive_dir, archive_name))
         shutil.copyfile(os.path.join(maindir, "readme.txt"), os.path.join(archive_dir, "readme.txt"))
-        shutil.make_archive(base_name="INTERLOPE_LINUX", format="gztar", root_dir=archive_dir)
+        shutil.make_archive(base_name=archive_name, format="gztar", root_dir=archive_dir)
 log("Done")
 log_file.close()

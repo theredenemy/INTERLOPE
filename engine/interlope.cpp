@@ -2,6 +2,7 @@
 #include <demofile.h>
 #include <console.h>
 #include <utlbuffer.h>
+#include <cmd.h>
 #include "interlope_utils.cpp"
 #ifdef WIN32
 	#include <windows.h>
@@ -39,7 +40,6 @@ bool Download_File(const wchar_t* host, INTERNET_PORT port, const wchar_t* path,
     HINTERNET hReq = WinHttpOpen(L"Source 8/0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, 0, 0, 0);
     HINTERNET ConnectReq = hReq ? WinHttpConnect(hReq, host, port, 0) : 0;
     HINTERNET OPENReq = ConnectReq ? WinHttpOpenRequest(ConnectReq, L"GET", path, 0, 0, 0, https ? WINHTTP_FLAG_SECURE : 0) : 0;
-    
     DWORD hlen = headers ? static_cast<DWORD>(wcslen(headers)) : 0;
     bool ok = OPENReq && WinHttpSendRequest(OPENReq, headers, hlen, 0, 0, 0, 0) && WinHttpReceiveResponse(OPENReq, 0);
     std::ofstream out(output, std::ios::binary);
